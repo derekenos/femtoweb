@@ -560,7 +560,9 @@ def json_request(func):
         if request.headers.get('content-type') != APPLICATION_JSON:
             return _400('Expected Content-Type: {}'.format(APPLICATION_JSON))
         try:
-            data = json.loads(request.body)
+            # The body is the request's stream: read Content-Length bytes.
+            length = int(request.headers.get('content-length', 0))
+            data = json.loads(await request.body.readexactly(length))
         except Exception:
             return _400('Could not parse request body as JSON')
         return await func(request, data, *args, **kwargs)
