@@ -218,7 +218,14 @@ def maybe_as(parser):
 HTTP_DELIM = b'\r\n'
 
 
-_decode = lambda b: b.decode('ISO-8859-1')
+try:
+    b''.decode('ISO-8859-1')
+    _decode = lambda b: b.decode('ISO-8859-1')
+except LookupError:
+    # MicroPython only decodes UTF-8 (v1.29 raises LookupError for other
+    # encodings; older versions ignored the name). Request lines and headers
+    # are ASCII, which UTF-8 decodes the same.
+    _decode = lambda b: b.decode()
 
 
 def parse_uri(uri):
