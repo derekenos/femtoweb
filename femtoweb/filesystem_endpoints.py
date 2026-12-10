@@ -8,7 +8,7 @@ from .filesystem_views import (
     TextFileEditor,
 )
 
-from femtoweb.server import (
+from .server import (
     APPLICATION_JSON,
     APPLICATION_PYTHON,
     DELETE,
@@ -20,11 +20,8 @@ from femtoweb.server import (
     _200,
     _303,
     _404,
-    _503,
-    as_json,
     get_file_path_content_type,
     route,
-    send,
 )
 
 ###############################################################################

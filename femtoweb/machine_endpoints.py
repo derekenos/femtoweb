@@ -1,7 +1,7 @@
 
 import machine
 
-from femtoweb.server import (
+from .server import (
     _200,
     GET,
     POST,
