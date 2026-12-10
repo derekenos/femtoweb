@@ -575,7 +575,12 @@ def json_response(func):
     async def wrapper(*args, **kwargs):
         response = await func(*args, **kwargs)
         response.body = json.dumps(response.body)
-        response.headers['content-type'] = 'application/json'
+        # Replace the default content-type: Headers, like EmailMessage, adds
+        # another header on assignment.
+        if 'content-type' in response.headers:
+            response.headers.replace_header('content-type', APPLICATION_JSON)
+        else:
+            response.headers['content-type'] = APPLICATION_JSON
         return response
     return wrapper
 
